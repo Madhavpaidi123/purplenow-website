@@ -1,0 +1,4 @@
+document.querySelectorAll('.year').forEach(el=>el.textContent=new Date().getFullYear());
+const form=document.getElementById('contactForm');
+if(form){form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const name=document.getElementById('name').value.trim(),email=document.getElementById('email').value.trim(),message=document.getElementById('message').value.trim(),status=document.getElementById('formStatus');if(!name||!email||!message){status.textContent='Please fill out all fields.';return;}const companyEmail='hr@purplenow.io';const subject=encodeURIComponent('Purplenow website inquiry from '+name),body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+message);status.textContent='Your email app will open. Please press Send there to deliver your message.';window.location.href='mailto:'+companyEmail+'?subject='+subject+'&body='+body;});}
+ 
